@@ -1,37 +1,53 @@
 
 package com.goldmarket.app.ui.screens.dashboard
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.Inventory
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.People
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.goldmarket.app.R
-import com.goldmarket.app.ui.navigation.Screen
 import com.goldmarket.app.ui.theme.GoldPrimary
-import com.goldmarket.app.util.PriceFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,57 +55,50 @@ fun DashboardScreen(
     navController: NavController,
     viewModel: DashboardViewModel = viewModel()
 ) {
-    val recentlyUpdated by viewModel.recentlyUpdated.collectAsState()
-    val lowStock by viewModel.lowStock.collectAsState()
+    val goldColor = Color(0xFFD4AF37)
+    val darkColor = Color(0xFF121212)
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Text(
-                        text = "Gold Market",
-                        fontWeight = FontWeight.Bold,
-                        color = GoldPrimary
+                        text = "بازار طلا",
+                        fontWeight = FontWeight.Bold
                     )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                ),
                 actions = {
                     IconButton(
                         onClick = {
-                            navController.navigate(Screen.Settings.route)
+                            navController.navigate("settings")
                         }
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Settings,
+                            imageVector = Icons.Default.Settings,
                             contentDescription = "تنظیمات"
                         )
                     }
                 }
             )
         }
-    ) { padding ->
+    ) { innerPadding ->
 
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
-                .padding(horizontal = 16.dp),
+                .padding(innerPadding)
+                .background(Color(0xFFF7F7F7)),
+            contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
 
-            item {
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-
-            // بنر خوش‌آمدگویی و لوگو
+            // Welcome Banner
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = Color.Transparent
+                        containerColor = darkColor
                     )
                 ) {
                     Box(
@@ -98,8 +107,9 @@ fun DashboardScreen(
                             .background(
                                 brush = Brush.horizontalGradient(
                                     colors = listOf(
-                                        Color(0xFFB8860B),
-                                        Color(0xFFFFD700)
+                                        Color(0xFF1C1C1C),
+                                        Color(0xFF3A3018),
+                                        Color(0xFF121212)
                                     )
                                 )
                             )
@@ -109,8 +119,10 @@ fun DashboardScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.gold_logo),
+                            androidx.compose.foundation.Image(
+                                painter = painterResource(
+                                    id = R.drawable.gold_logo
+                                ),
                                 contentDescription = "Gold Market Logo",
                                 modifier = Modifier.size(90.dp)
                             )
@@ -118,18 +130,19 @@ fun DashboardScreen(
                             Spacer(modifier = Modifier.height(12.dp))
 
                             Text(
-                                text = "سلام، خوش اومدید",
-                                color = Color.Black,
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold
+                                text = "به بازار طلا خوش آمدید",
+                                color = goldColor,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center
                             )
 
-                            Spacer(modifier = Modifier.height(4.dp))
+                            Spacer(modifier = Modifier.height(8.dp))
 
                             Text(
-                                text = "سیستم مدیریت سوپرمارکت Gold Market",
-                                color = Color.Black.copy(alpha = 0.8f),
-                                fontSize = 14.sp,
+                                text = "مدیریت هوشمند فروش و موجودی طلا",
+                                color = Color.White.copy(alpha = 0.85f),
+                                style = MaterialTheme.typography.bodyMedium,
                                 textAlign = TextAlign.Center
                             )
                         }
@@ -137,272 +150,186 @@ fun DashboardScreen(
                 }
             }
 
-            // اعلان قیمت‌های جدید
-            item {
-                AnimatedVisibility(
-                    visible = recentlyUpdated.isNotEmpty(),
-                    enter = fadeIn(),
-                    exit = fadeOut()
-                ) {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFFFFF3E0)
-                        ),
-                        shape = RoundedCornerShape(16.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp)
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.NewReleases,
-                                    contentDescription = null,
-                                    tint = Color(0xFFE65100)
-                                )
-
-                                Spacer(modifier = Modifier.width(8.dp))
-
-                                Text(
-                                    text = "قیمت‌های جدید",
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFE65100)
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(8.dp))
-
-                            recentlyUpdated.take(3).forEach { product ->
-                                Text(
-                                    text = "• ${product.name} → ${
-                                        PriceFormatter.formatWithToman(product.priceSingle)
-                                    }",
-                                    fontSize = 13.sp,
-                                    color = Color.Black
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            // عنوان منوی اصلی
+            // Menu Title
             item {
                 Text(
-                    text = "منوی اصلی",
+                    text = "دسترسی سریع",
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    modifier = Modifier.padding(vertical = 8.dp)
+                    color = Color.DarkGray,
+                    modifier = Modifier.padding(top = 4.dp)
                 )
             }
 
-            // کارت‌های منو
-            item {
-                val menuItems = listOf(
-                    MenuItem(
-                        "فروش سریع",
-                        Icons.Rounded.PointOfSale,
-                        Screen.Invoice.route,
-                        Color(0xFF4CAF50)
-                    ),
-                    MenuItem(
-                        "کالاها",
-                        Icons.Rounded.Inventory2,
-                        Screen.Products.route,
-                        Color(0xFF2196F3)
-                    ),
-                    MenuItem(
-                        "دسته‌بندی",
-                        Icons.Rounded.Category,
-                        Screen.Categories.route,
-                        Color(0xFF9C27B0)
-                    ),
-                    MenuItem(
-                        "بایگانی فروش",
-                        Icons.Rounded.History,
-                        Screen.SalesArchive.route,
-                        Color(0xFF607D8B)
-                    ),
-                    MenuItem(
-                        "بدهکاران",
-                        Icons.Rounded.AccountBalanceWallet,
-                        Screen.Debts.route,
-                        Color(0xFFE91E63)
-                    ),
-                    MenuItem(
-                        "ماشین حساب",
-                        Icons.Rounded.Calculate,
-                        Screen.Calculator.route,
-                        Color(0xFFFF9800)
-                    ),
-                    MenuItem(
-                        "اسکن بارکد",
-                        Icons.Rounded.QrCodeScanner,
-                        Screen.BarcodeScanner.route,
-                        Color(0xFF00BCD4)
-                    ),
-                    MenuItem(
-                        "تنظیمات",
-                        Icons.Rounded.Settings,
-                        Screen.Settings.route,
-                        Color(0xFF795548)
-                    )
-                )
+            // Menu Items
+            items(
+                items = dashboardMenuItems,
+                key = { it.title }
+            ) { menuItem ->
 
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    menuItems.chunked(2).forEach { rowItems ->
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            rowItems.forEach { menuItem ->
-
-                                MenuCard(
-                                    title = menuItem.title,
-                                    icon = menuItem.icon,
-                                    color = menuItem.color,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = {
-                                        navController.navigate(menuItem.route)
-                                    }
-                                )
-                            }
-
-                            if (rowItems.size == 1) {
-                                Spacer(modifier = Modifier.weight(1f))
-                            }
-                        }
+                MenuCard(
+                    item = menuItem,
+                    onClick = {
+                        navController.navigate(menuItem.route)
                     }
-                }
+                )
             }
 
-            // هشدار کمبود موجودی
-            if (lowStock.isNotEmpty()) {
-
-                item {
-                    Text(
-                        text = "هشدار کمبود موجودی",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
-                        color = Color(0xFFC62828),
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
-                }
-
-                items(lowStock.take(5)) { product ->
-
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFFFFEBEE)
-                        ),
-                        shape = RoundedCornerShape(12.dp)
+            // Low Stock Section
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Warning,
-                                contentDescription = null,
-                                tint = Color(0xFFC62828)
+                        Icon(
+                            imageVector = Icons.Default.Warning,
+                            contentDescription = null,
+                            tint = Color(0xFFE59B22),
+                            modifier = Modifier.size(28.dp)
+                        )
+
+                        Spacer(modifier = Modifier.size(12.dp))
+
+                        Column {
+                            Text(
+                                text = "هشدار موجودی",
+                                fontWeight = FontWeight.Bold
                             )
 
-                            Spacer(modifier = Modifier.width(12.dp))
-
-                            Column(
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(
-                                    text = product.name,
-                                    fontWeight = FontWeight.Medium
-                                )
-
-                                Text(
-                                    text = "موجودی: ${product.stock}",
-                                    fontSize = 13.sp,
-                                    color = Color.Gray
-                                )
-                            }
+                            Text(
+                                text = "موجودی کالاها را بررسی کنید",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color.Gray
+                            )
                         }
                     }
                 }
-            }
-
-            // فاصله انتهای صفحه
-            item {
-                Spacer(modifier = Modifier.height(24.dp))
             }
         }
     }
 }
 
-// کارت منوی داشبورد
+private data class DashboardMenuItem(
+    val title: String,
+    val subtitle: String,
+    val route: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
+)
+
+private val dashboardMenuItems = listOf(
+    DashboardMenuItem(
+        title = "فروش سریع",
+        subtitle = "ثبت فروش جدید",
+        route = "quick_sale",
+        icon = Icons.Default.ShoppingCart
+    ),
+    DashboardMenuItem(
+        title = "کالاها",
+        subtitle = "مدیریت محصولات و موجودی",
+        route = "products",
+        icon = Icons.Default.Inventory
+    ),
+    DashboardMenuItem(
+        title = "دسته‌بندی",
+        subtitle = "مدیریت دسته‌بندی کالاها",
+        route = "categories",
+        icon = Icons.Default.Category
+    ),
+    DashboardMenuItem(
+        title = "بایگانی فروش",
+        subtitle = "مشاهده فروش‌های ثبت‌شده",
+        route = "sales_archive",
+        icon = Icons.Default.Archive
+    ),
+    DashboardMenuItem(
+        title = "بدهکاران",
+        subtitle = "مدیریت حساب مشتریان",
+        route = "debtors",
+        icon = Icons.Default.People
+    ),
+    DashboardMenuItem(
+        title = "ماشین حساب",
+        subtitle = "محاسبات قیمت و وزن",
+        route = "calculator",
+        icon = Icons.Default.Calculate
+    ),
+    DashboardMenuItem(
+        title = "اسکن بارکد",
+        subtitle = "اسکن بارکد محصولات",
+        route = "barcode_scanner",
+        icon = Icons.Default.QrCodeScanner
+    ),
+    DashboardMenuItem(
+        title = "تنظیمات",
+        subtitle = "تنظیمات برنامه",
+        route = "settings",
+        icon = Icons.Default.Settings
+    )
+)
+
 @Composable
-fun MenuCard(
-    title: String,
-    icon: ImageVector,
-    color: Color,
-    modifier: Modifier = Modifier,
+private fun MenuCard(
+    item: DashboardMenuItem,
     onClick: () -> Unit
 ) {
     Card(
-        modifier = modifier
-            .height(110.dp)
-            .clickable { onClick() },
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = Color.White
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 4.dp
+            defaultElevation = 2.dp
         )
     ) {
-        Column(
+        Row(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontersically,
-            verticalArrangement = Arrangement.Center
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(color.copy(alpha = 0.15f)),
+                    .size(52.dp)
+                    .background(
+                        color = Color(0xFFF5E8BE),
+                        shape = RoundedCornerShape(14.dp)
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = color,
+                    imageVector = item.icon,
+                    contentDescription = item.title,
+                    tint = Color(0xFF9C791A),
                     modifier = Modifier.size(28.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.size(14.dp))
 
-            Text(
-                text = title,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
-                textAlign = TextAlign.Center
-            )
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = item.title,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF222222),
+                    style = MaterialTheme.typography.titleMedium
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                Text(
+                    text = item.subtitle,
+                    color = Color.Gray,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
         }
     }
 }
-
-// مدل آیتم منو
-data class MenuItem(
-    val title: String,
-    val icon: ImageVector,
-    val route: String,
-    val color: Color
-)
