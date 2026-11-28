@@ -1,12 +1,10 @@
 
 package com.goldmarket.app.ui.screens.dashboard
 
-import androidx.compose.foundation.Image
-import androidx.compose.ui.res.painterResource
-import com.goldmarket.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -23,12 +21,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.goldmarket.app.R
 import com.goldmarket.app.ui.navigation.Screen
 import com.goldmarket.app.ui.theme.GoldPrimary
 import com.goldmarket.app.util.PriceFormatter
@@ -36,16 +36,12 @@ import com.goldmarket.app.util.PriceFormatter
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
-    Image(
-    painter = painterResource(R.drawable.gold_logo),
-    contentDescription = "Gold Market",
-    modifier = Modifier.size(100.dp)
-)
     navController: NavController,
     viewModel: DashboardViewModel = viewModel()
-) {
+){
     val recentlyUpdated by viewModel.recentlyUpdated.collectAsState()
     val lowStock by viewModel.lowStock.collectAsState()
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -60,9 +56,11 @@ fun DashboardScreen(
                     containerColor = MaterialTheme.colorScheme.surface
                 ),
                 actions = {
-                    IconButton(onClick = {
-                        navController.navigate(Screen.Settings.route)
-                    }) {
+                    IconButton(
+                        onClick = {
+                            navController.navigate(Screen.Settings.route)
+                        }
+                    ) {
                         Icon(
                             Icons.Rounded.Settings,
                             contentDescription = "تنظیمات"
@@ -85,7 +83,7 @@ fun DashboardScreen(
                 Spacer(modifier = Modifier.height(8.dp))
             }
 
-            // بنر خوش‌آمدگویی
+            // بنر خوش‌آمدگویی همراه لوگو
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -104,10 +102,22 @@ fun DashboardScreen(
                                         Color(0xFFFFD700)
                                     )
                                 )
-                            )
+                            }
                             .padding(20.dp)
                     ) {
-                        Column {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+
+                            Image(
+                                painter = painterResource(R.drawable.gold_logo),
+                                contentDescription = "Gold Market Logo",
+                                modifier = Modifier.size(90.dp)
+                            )
+
+                            Spacer(modifier = Modifier.height(12.dp))
+
                             Text(
                                 text = "سلام، خوش اومدید",
                                 color = Color.Black,
@@ -120,7 +130,8 @@ fun DashboardScreen(
                             Text(
                                 text = "سیستم مدیریت سوپرمارکت Gold Market",
                                 color = Color.Black.copy(alpha = 0.8f),
-                                fontSize = 14.sp
+                                fontSize = 14.sp,
+                                textAlign = TextAlign.Center
                             )
                         }
                     }
