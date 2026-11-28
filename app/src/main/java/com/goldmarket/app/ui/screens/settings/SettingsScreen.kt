@@ -1,6 +1,5 @@
 package com.goldmarket.app.ui.screens.settings
 
-import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -9,7 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Backup
-import androidx.compose.material.icons.filled.Restoratio\n
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -33,24 +32,20 @@ fun SettingsScreen(
     val message by viewModel.message.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
 
-    // ایجاد فایل پشتیبان
     val createBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
     ) { uri ->
         uri?.let { viewModel.createBackup(it) }
     }
 
-    // انتخاب فایل برای بازیابی
     val restoreBackupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
         uri?.let { viewModel.restoreBackup(it) }
     }
 
-    // نمایش پیام
     message?.let { msg ->
         LaunchedEffect(msg) {
-            // می‌توانی از Snackbar استفاده کنی
             viewModel.clearMessage()
         }
     }
@@ -74,7 +69,6 @@ fun SettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // بخش تاریخ
             Text("نوع نمایش تاریخ", fontWeight = FontWeight.Bold)
 
             val options = listOf(
@@ -106,7 +100,6 @@ fun SettingsScreen(
 
             Divider()
 
-            // بخش پشتیبان‌گیری
             Text("پشتیبان‌گیری و بازیابی", fontWeight = FontWeight.Bold)
 
             Button(
@@ -146,12 +139,14 @@ fun SettingsScreen(
             }
 
             message?.let {
-                Text(it, color = if (it.contains("موفقیت")) Color(0xFF2E7D32) else Color.Red)
+                Text(
+                    it,
+                    color = if (it.contains("موفقیت")) Color(0xFF2E7D32) else Color.Red
+                )
             }
 
             Divider()
 
-            // پاک کردن اعلان قیمت
             Button(
                 onClick = { viewModel.clearPriceUpdatedFlags() },
                 modifier = Modifier.fillMaxWidth(),
