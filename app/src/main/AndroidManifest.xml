@@ -7,7 +7,8 @@
     <application
         android:label="My Market"
         android:allowBackup="true"
-        android:supportsRtl="true">
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true">
 
     </application>
 
