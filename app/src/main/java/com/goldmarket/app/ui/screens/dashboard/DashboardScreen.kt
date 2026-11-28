@@ -1,6 +1,7 @@
 
 package com.goldmarket.app.ui.screens.dashboard
 
+import com.goldmarket.app.R
 import androidx.compose.ui.res.painterResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -40,6 +41,11 @@ fun DashboardScreen(
     val recentlyUpdated by viewModel.recentlyUpdated.collectAsState()
     val lowStock by viewModel.lowStock.collectAsState()
 
+Image(
+    painter = painterResource(id = R.drawable.gold_logo),
+    contentDescription = "Gold Market Logo",
+    modifier = Modifier.size(100.dp)
+)
     Scaffold(
         topBar = {
             TopAppBar(
