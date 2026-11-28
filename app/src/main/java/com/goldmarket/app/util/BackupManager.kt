@@ -14,12 +14,13 @@ import java.io.InputStreamReader
 import java.io.OutputStreamWriter
 
 data class BackupData(
-    val products: List<Product>,
-    val categories: List<Category>,
-    val invoices: List<Invoice>,
-    val invoiceItems: List<InvoiceItem>,
-    val debts: List<Debt>,
-    val backupDate: Long = System.currentTimeMillis()
+    val products: List<Product> = emptyList(),
+    val categories: List<Category> = emptyList(),
+    val invoices: List<Invoice> = emptyList(),
+    val invoiceItems: List<InvoiceItem> = emptyList(),
+    val debts: List<Debt> = emptyList(),
+    val backupDate: Long = System.currentTimeMillis(),
+    val version: Int = 1
 )
 
 class BackupManager(
@@ -28,14 +29,13 @@ class BackupManager(
 ) {
     private val gson: Gson = GsonBuilder().setPrettyPrinting().create()
 
-    suspend fun createBackup(uri: Uri): Boolean = withContext(Dispatchers.IO) {
+    suspend fun createBackup(uri: Uri): Result<Unit> = withContext(Dispatchers.IO) {
         try {
             val products = repository.getAllProducts().first()
             val categories = repository.getAllCategories().first()
             val invoices = repository.getAllInvoices().first()
             val debts = repository.getAllDebts().first()
 
-            // گرفتن آیتم‌های فاکتور
             val allItems = mutableListOf<InvoiceItem>()
             invoices.forEach { inv ->
                 allItems.addAll(repository.getInvoiceItems(inv.id))
@@ -53,41 +53,53 @@ class BackupManager(
                 OutputStreamWriter(outputStream).use { writer ->
                     writer.write(gson.toJson(backup))
                 }
-            }
-            true
+            } ?: return@withContext Result.failure(Exception("نتوانست فایل را باز کند"))
+
+            Result.success(Unit)
         } catch (e: Exception) {
             e.printStackTrace()
-            false
+            Result.failure(e)
         }
     }
 
-    suspend fun restoreBackup(uri: Uri): Boolean = withContext(Dispatchers.IO) {
+    suspend fun restoreBackup(uri: Uri): Result<Unit> = withContext(Dispatchers.IO) {
         try {
             val json = context.contentResolver.openInputStream(uri)?.use { inputStream ->
                 BufferedReader(InputStreamReader(inputStream)).readText()
-            } ?: return@withContext false
+            } ?: return@withContext Result.failure(Exception("نتوانست فایل را بخواند"))
 
             val backup = gson.fromJson(json, BackupData::class.java)
 
-            // پاک کردن داده‌های فعلی و وارد کردن جدید (ساده‌ترین روش)
-            // توجه: در نسخه واقعی بهتر است از Transaction استفاده شود
+            // وارد کردن دسته‌بندی‌ها
+            backup.categories.forEach { category ->
+                repository.insertCategory(category.copy(id = 0))
+            }
 
-            backup.categories.forEach { repository.insertCategory(it.copy(id = 0)) }
-            backup.products.forEach { repository.insertProduct(it.copy(id = 0)) }
-            backup.debts.forEach { repository.insertDebt(it.copy(id = 0)) }
+            // وارد کردن کالاها
+            backup.products.forEach { product ->
+                repository.insertProduct(product.copy(id = 0))
+            }
 
+            // وارد کردن بدهکاران
+            backup.debts.forEach { debt ->
+                repository.insertDebt(debt.copy(id = 0))
+            }
+
+            // وارد کردن فاکتورها و آیتم‌ها
             backup.invoices.forEach { invoice ->
-                val newId = repository.insertInvoice(invoice.copy(id = 0))
-                val items = backup.invoiceItems.filter { it.invoiceId == invoice.id }
-                items.forEach { item ->
-                    repository.insertInvoiceItem(item.copy(id = 0, invoiceId = newId))
+                val newInvoiceId = repository.insertInvoice(invoice.copy(id = 0))
+                val relatedItems = backup.invoiceItems.filter { it.invoiceId == invoice.id }
+                relatedItems.forEach { item ->
+                    repository.insertInvoiceItem(
+                        item.copy(id = 0, invoiceId = newInvoiceId)
+                    )
                 }
             }
 
-            true
+            Result.success(Unit)
         } catch (e: Exception) {
             e.printStackTrace()
-            false
+            Result.failure(e)
         }
     }
 }
