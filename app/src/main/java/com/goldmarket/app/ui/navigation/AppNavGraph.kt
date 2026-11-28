@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.goldmarket.app.ui.screens.dashboard.DashboardScreen
+import com.goldmarket.app.ui.screens.products.AddEditProductScreen
 import com.goldmarket.app.ui.screens.products.ProductsScreen
 
 @Composable
@@ -23,16 +24,24 @@ fun AppNavGraph(navController: NavHostController) {
             ProductsScreen(navController = navController)
         }
 
-        // صفحه افزودن/ویرایش کالا رو در مرحله بعد اضافه می‌کنیم
-        composable(
-            route = "${Screen.AddEditProduct.route}/{productId}",
-            arguments = listOf(navArgument("productId") { type = NavType.LongType; defaultValue = -1L })
-        ) {
-            // بعداً
+        composable(Screen.AddEditProduct.route) {
+            AddEditProductScreen(navController = navController)
         }
 
-        composable(Screen.AddEditProduct.route) {
-            // بعداً
+        composable(
+            route = "${Screen.AddEditProduct.route}/{productId}",
+            arguments = listOf(
+                navArgument("productId") {
+                    type = NavType.LongType
+                    defaultValue = -1L
+                }
+            )
+        ) { backStackEntry ->
+            val productId = backStackEntry.arguments?.getLong("productId") ?: -1L
+            AddEditProductScreen(
+                navController = navController,
+                productId = productId
+            )
         }
     }
 }
