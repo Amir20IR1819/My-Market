@@ -6,6 +6,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.goldmarket.app.ui.screens.categories.CategoriesScreen
 import com.goldmarket.app.ui.screens.dashboard.DashboardScreen
 import com.goldmarket.app.ui.screens.products.AddEditProductScreen
 import com.goldmarket.app.ui.screens.products.ProductsScreen
@@ -22,6 +23,10 @@ fun AppNavGraph(navController: NavHostController) {
 
         composable(Screen.Products.route) {
             ProductsScreen(navController = navController)
+        }
+
+        composable(Screen.Categories.route) {
+            CategoriesScreen(navController = navController)
         }
 
         composable(Screen.AddEditProduct.route) {
