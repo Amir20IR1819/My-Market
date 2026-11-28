@@ -36,6 +36,11 @@ import com.goldmarket.app.util.PriceFormatter
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
+    Image(
+    painter = painterResource(R.drawable.gold_logo),
+    contentDescription = "Gold Market",
+    modifier = Modifier.size(100.dp)
+)
     navController: NavController,
     viewModel: DashboardViewModel = viewModel()
 ) {
