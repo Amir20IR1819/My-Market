@@ -1,9 +1,9 @@
 
 package com.goldmarket.app.ui.screens.dashboard
 
+import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
 import com.goldmarket.app.R
-import androidx.compose.foundation.Image
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
