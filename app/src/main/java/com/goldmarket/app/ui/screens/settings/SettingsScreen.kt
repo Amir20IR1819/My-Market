@@ -93,3 +93,5 @@ fun SettingsScreen(
         }
     }
 }
+// نیاز به ActivityResultLauncher برای انتخاب فایل دارد
+// برای نسخه کامل‌تر بعداً می‌توانیم اضافه کنیم
