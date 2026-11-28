@@ -46,12 +46,6 @@ fun DashboardScreen(
 ) {
     val recentlyUpdated by viewModel.recentlyUpdated.collectAsState()
     val lowStock by viewModel.lowStock.collectAsState()
-
-Image(
-    painter = painterResource(id = R.drawable.gold_logo),
-    contentDescription = "Gold Market Logo",
-    modifier = Modifier.size(100.dp)
-)
     Scaffold(
         topBar = {
             TopAppBar(
