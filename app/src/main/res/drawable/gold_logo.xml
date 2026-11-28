@@ -1,20 +1,21 @@
+
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Background -->
+    <!-- Black Background -->
     <path
         android:fillColor="#121212"
         android:pathData="M0,0 H108 V108 H0 Z" />
 
     <!-- Gold Circle -->
     <path
+        android:fillColor="#121212"
         android:strokeColor="#D4AF37"
         android:strokeWidth="3"
-        android:fillColor="#121212"
-        android:pathData="M54,12 A42,42 0 1,1 53.9,12 Z" />
+        android:pathData="M54,12 A42,42 0 1,1 54,96 A42,42 0 1,1 54,12 Z" />
 
     <!-- Gold Bar -->
     <path
@@ -35,7 +36,7 @@
         android:fillColor="#00000000"
         android:pathData="M31,77 L43,68 L53,73 L70,64" />
 
-    <!-- Chart Arrow -->
+    <!-- Arrow -->
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M64,63 L73,62 L71,71 Z" />
