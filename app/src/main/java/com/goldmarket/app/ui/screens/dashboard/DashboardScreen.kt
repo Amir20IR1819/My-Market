@@ -38,7 +38,7 @@ import com.goldmarket.app.util.PriceFormatter
 fun DashboardScreen(
     navController: NavController,
     viewModel: DashboardViewModel = viewModel()
-){
+) {
     val recentlyUpdated by viewModel.recentlyUpdated.collectAsState()
     val lowStock by viewModel.lowStock.collectAsState()
 
@@ -62,7 +62,7 @@ fun DashboardScreen(
                         }
                     ) {
                         Icon(
-                            Icons.Rounded.Settings,
+                            imageVector = Icons.Rounded.Settings,
                             contentDescription = "تنظیمات"
                         )
                     }
@@ -83,7 +83,7 @@ fun DashboardScreen(
                 Spacer(modifier = Modifier.height(8.dp))
             }
 
-            // بنر خوش‌آمدگویی همراه لوگو
+            // بنر خوش‌آمدگویی و لوگو
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -102,16 +102,15 @@ fun DashboardScreen(
                                         Color(0xFFFFD700)
                                     )
                                 )
-                            }
+                            )
                             .padding(20.dp)
                     ) {
                         Column(
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-
                             Image(
-                                painter = painterResource(R.drawable.gold_logo),
+                                painter = painterResource(id = R.drawable.gold_logo),
                                 contentDescription = "Gold Market Logo",
                                 modifier = Modifier.size(90.dp)
                             )
@@ -159,7 +158,7 @@ fun DashboardScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    Icons.Rounded.NewReleases,
+                                    imageVector = Icons.Rounded.NewReleases,
                                     contentDescription = null,
                                     tint = Color(0xFFE65100)
                                 )
@@ -311,7 +310,7 @@ fun DashboardScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                Icons.Rounded.Warning,
+                                imageVector = Icons.Rounded.Warning,
                                 contentDescription = null,
                                 tint = Color(0xFFC62828)
                             )
@@ -322,7 +321,7 @@ fun DashboardScreen(
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(
-                                    product.name,
+                                    text = product.name,
                                     fontWeight = FontWeight.Medium
                                 )
 
@@ -370,7 +369,7 @@ fun MenuCard(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            horizontalAlignment = Alignment.CenterHorizontersically,
             verticalArrangement = Arrangement.Center
         ) {
             Box(
