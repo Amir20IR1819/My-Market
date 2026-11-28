@@ -284,7 +284,9 @@ fun MenuCard(
         }
     }
 }
-
+IconButton(onClick = { navController.navigate(Screen.Settings.route) }) {
+    Icon(Icons.Rounded.Settings, contentDescription = "تنظیمات")
+}
 data class MenuItem(
     val title: String,
     val icon: ImageVector,
