@@ -14,6 +14,7 @@ import com.goldmarket.app.ui.screens.debts.DebtsScreen
 import com.goldmarket.app.ui.screens.invoice.InvoiceScreen
 import com.goldmarket.app.ui.screens.products.AddEditProductScreen
 import com.goldmarket.app.ui.screens.products.ProductsScreen
+import com.goldmarket.app.ui.screens.settings.SettingsScreen
 
 @Composable
 fun AppNavGraph(navController: NavHostController) {
@@ -42,12 +43,18 @@ fun AppNavGraph(navController: NavHostController) {
         composable(Screen.Calculator.route) {
             CalculatorScreen(navController = navController)
         }
+        composable(Screen.Settings.route) {
+            SettingsScreen(navController = navController)
+        }
         composable(Screen.AddEditProduct.route) {
             AddEditProductScreen(navController = navController)
         }
         composable(
             route = "${Screen.AddEditProduct.route}/{productId}",
-            arguments = listOf(navArgument("productId") { type = NavType.LongType; defaultValue = -1L })
+            arguments = listOf(navArgument("productId") {
+                type = NavType.LongType
+                defaultValue = -1L
+            })
         ) { backStackEntry ->
             val productId = backStackEntry.arguments?.getLong("productId") ?: -1L
             AddEditProductScreen(navController = navController, productId = productId)
