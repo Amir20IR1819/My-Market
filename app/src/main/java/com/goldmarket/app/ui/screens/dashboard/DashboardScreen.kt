@@ -164,6 +164,7 @@ fun DashboardScreen(
                     MenuItem("ماشین حساب", Icons.Rounded.Calculate, Screen.Calculator.route, Color(0xFFFF9800)),
                     MenuItem("اسکن بارکد", Icons.Rounded.QrCodeScanner, Screen.BarcodeScanner.route, Color(0xFF00BCD4)),
                     MenuItem("تنظیمات", Icons.Rounded.Settings, Screen.Settings.route, Color(0xFF795548))
+                    MenuItem("اسکن بارکد", Icons.Rounded.QrCodeScanner, Screen.BarcodeScanner.route, Color(0xFF00BCD4)),
                 )
 
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
