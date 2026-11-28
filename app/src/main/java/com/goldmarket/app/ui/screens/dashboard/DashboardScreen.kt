@@ -1,3 +1,4 @@
+
 package com.goldmarket.app.ui.screens.dashboard
 
 import androidx.compose.animation.AnimatedVisibility
@@ -7,11 +8,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -54,13 +53,19 @@ fun DashboardScreen(
                     containerColor = MaterialTheme.colorScheme.surface
                 ),
                 actions = {
-                    IconButton(onClick = { /* تنظیمات */ }) {
-                        Icon(Icons.Rounded.Settings, contentDescription = "تنظیمات")
+                    IconButton(onClick = {
+                        navController.navigate(Screen.Settings.route)
+                    }) {
+                        Icon(
+                            Icons.Rounded.Settings,
+                            contentDescription = "تنظیمات"
+                        )
                     }
                 }
             )
         }
     ) { padding ->
+
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -68,21 +73,29 @@ fun DashboardScreen(
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            item { Spacer(modifier = Modifier.height(8.dp)) }
+
+            item {
+                Spacer(modifier = Modifier.height(8.dp))
+            }
 
             // بنر خوش‌آمدگویی
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.Transparent)
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color.Transparent
+                    )
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
                                 brush = Brush.horizontalGradient(
-                                    colors = listOf(Color(0xFFB8860B), Color(0xFFFFD700))
+                                    colors = listOf(
+                                        Color(0xFFB8860B),
+                                        Color(0xFFFFD700)
+                                    )
                                 )
                             )
                             .padding(20.dp)
@@ -94,7 +107,9 @@ fun DashboardScreen(
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold
                             )
+
                             Spacer(modifier = Modifier.height(4.dp))
+
                             Text(
                                 text = "سیستم مدیریت سوپرمارکت Gold Market",
                                 color = Color.Black.copy(alpha = 0.8f),
@@ -114,27 +129,39 @@ fun DashboardScreen(
                 ) {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF3E0)),
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color(0xFFFFF3E0)
+                        ),
                         shape = RoundedCornerShape(16.dp)
                     ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 Icon(
                                     Icons.Rounded.NewReleases,
                                     contentDescription = null,
                                     tint = Color(0xFFE65100)
                                 )
+
                                 Spacer(modifier = Modifier.width(8.dp))
+
                                 Text(
                                     text = "قیمت‌های جدید",
                                     fontWeight = FontWeight.Bold,
                                     color = Color(0xFFE65100)
                                 )
                             }
+
                             Spacer(modifier = Modifier.height(8.dp))
+
                             recentlyUpdated.take(3).forEach { product ->
                                 Text(
-                                    text = "• ${product.name} → ${PriceFormatter.formatWithToman(product.priceSingle)}",
+                                    text = "• ${product.name} → ${
+                                        PriceFormatter.formatWithToman(product.priceSingle)
+                                    }",
                                     fontSize = 13.sp,
                                     color = Color.Black
                                 )
@@ -144,7 +171,7 @@ fun DashboardScreen(
                 }
             }
 
-            // منوی اصلی
+            // عنوان منوی اصلی
             item {
                 Text(
                     text = "منوی اصلی",
@@ -154,34 +181,81 @@ fun DashboardScreen(
                 )
             }
 
+            // کارت‌های منو
             item {
                 val menuItems = listOf(
-                    MenuItem("فروش سریع", Icons.Rounded.PointOfSale, Screen.Invoice.route, Color(0xFF4CAF50)),
-                    MenuItem("کالاها", Icons.Rounded.Inventory2, Screen.Products.route, Color(0xFF2196F3)),
-                    MenuItem("دسته‌بندی", Icons.Rounded.Category, Screen.Categories.route, Color(0xFF9C27B0)),
-                    MenuItem("بایگانی فروش", Icons.Rounded.History, Screen.SalesArchive.route, Color(0xFF607D8B)),
-                    MenuItem("بدهکاران", Icons.Rounded.AccountBalanceWallet, Screen.Debts.route, Color(0xFFE91E63)),
-                    MenuItem("ماشین حساب", Icons.Rounded.Calculate, Screen.Calculator.route, Color(0xFFFF9800)),
-                    MenuItem("اسکن بارکد", Icons.Rounded.QrCodeScanner, Screen.BarcodeScanner.route, Color(0xFF00BCD4)),
-                    MenuItem("تنظیمات", Icons.Rounded.Settings, Screen.Settings.route, Color(0xFF795548))
-                    MenuItem("اسکن بارکد", Icons.Rounded.QrCodeScanner, Screen.BarcodeScanner.route, Color(0xFF00BCD4)),
+                    MenuItem(
+                        "فروش سریع",
+                        Icons.Rounded.PointOfSale,
+                        Screen.Invoice.route,
+                        Color(0xFF4CAF50)
+                    ),
+                    MenuItem(
+                        "کالاها",
+                        Icons.Rounded.Inventory2,
+                        Screen.Products.route,
+                        Color(0xFF2196F3)
+                    ),
+                    MenuItem(
+                        "دسته‌بندی",
+                        Icons.Rounded.Category,
+                        Screen.Categories.route,
+                        Color(0xFF9C27B0)
+                    ),
+                    MenuItem(
+                        "بایگانی فروش",
+                        Icons.Rounded.History,
+                        Screen.SalesArchive.route,
+                        Color(0xFF607D8B)
+                    ),
+                    MenuItem(
+                        "بدهکاران",
+                        Icons.Rounded.AccountBalanceWallet,
+                        Screen.Debts.route,
+                        Color(0xFFE91E63)
+                    ),
+                    MenuItem(
+                        "ماشین حساب",
+                        Icons.Rounded.Calculate,
+                        Screen.Calculator.route,
+                        Color(0xFFFF9800)
+                    ),
+                    MenuItem(
+                        "اسکن بارکد",
+                        Icons.Rounded.QrCodeScanner,
+                        Screen.BarcodeScanner.route,
+                        Color(0xFF00BCD4)
+                    ),
+                    MenuItem(
+                        "تنظیمات",
+                        Icons.Rounded.Settings,
+                        Screen.Settings.route,
+                        Color(0xFF795548)
+                    )
                 )
 
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     menuItems.chunked(2).forEach { rowItems ->
+
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            rowItems.forEach { item ->
+                            rowItems.forEach { menuItem ->
+
                                 MenuCard(
-                                    title = item.title,
-                                    icon = item.icon,
-                                    color = item.color,
+                                    title = menuItem.title,
+                                    icon = menuItem.icon,
+                                    color = menuItem.color,
                                     modifier = Modifier.weight(1f),
-                                    onClick = { navController.navigate(item.route) }
+                                    onClick = {
+                                        navController.navigate(menuItem.route)
+                                    }
                                 )
                             }
+
                             if (rowItems.size == 1) {
                                 Spacer(modifier = Modifier.weight(1f))
                             }
@@ -192,6 +266,7 @@ fun DashboardScreen(
 
             // هشدار کمبود موجودی
             if (lowStock.isNotEmpty()) {
+
                 item {
                     Text(
                         text = "هشدار کمبود موجودی",
@@ -203,9 +278,12 @@ fun DashboardScreen(
                 }
 
                 items(lowStock.take(5)) { product ->
+
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEBEE)),
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color(0xFFFFEBEE)
+                        ),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Row(
@@ -219,9 +297,17 @@ fun DashboardScreen(
                                 contentDescription = null,
                                 tint = Color(0xFFC62828)
                             )
+
                             Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(product.name, fontWeight = FontWeight.Medium)
+
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(
+                                    product.name,
+                                    fontWeight = FontWeight.Medium
+                                )
+
                                 Text(
                                     text = "موجودی: ${product.stock}",
                                     fontSize = 13.sp,
@@ -233,11 +319,15 @@ fun DashboardScreen(
                 }
             }
 
-            item { Spacer(modifier = Modifier.height(24.dp)) }
+            // فاصله انتهای صفحه
+            item {
+                Spacer(modifier = Modifier.height(24.dp))
+            }
         }
     }
 }
 
+// کارت منوی داشبورد
 @Composable
 fun MenuCard(
     title: String,
@@ -251,8 +341,12 @@ fun MenuCard(
             .height(110.dp)
             .clickable { onClick() },
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 4.dp
+        )
     ) {
         Column(
             modifier = Modifier
@@ -275,7 +369,9 @@ fun MenuCard(
                     modifier = Modifier.size(28.dp)
                 )
             }
+
             Spacer(modifier = Modifier.height(8.dp))
+
             Text(
                 text = title,
                 fontSize = 13.sp,
@@ -285,9 +381,8 @@ fun MenuCard(
         }
     }
 }
-IconButton(onClick = { navController.navigate(Screen.Settings.route) }) {
-    Icon(Icons.Rounded.Settings, contentDescription = "تنظیمات")
-}
+
+// مدل آیتم منو
 data class MenuItem(
     val title: String,
     val icon: ImageVector,
